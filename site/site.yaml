@@ -6,6 +6,7 @@ world_camera_url: http://127.0.0.1:8199
 exclusive:
 - door_front_02
 - door_front_01
+- door_front_06
 repos_dir: /media/cwroh-b/ws/workdir
 box:
   container: sim_humble
@@ -13,6 +14,7 @@ box:
   python:
     mir_robot: /envs/mir_venv/bin/python
     gocart_robot: /envs/gocart_venv/bin/python
+    omni_robot: /envs/omni_venv/bin/python
   pythonpath:
   - embodiplan
   - '{repo}'

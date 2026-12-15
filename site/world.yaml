@@ -1,6 +1,22 @@
 assumed: true
 note: layout NOT checked against robot_body's world format
 robots:
+- id: gocart1000
+  repo: gocart_robot
+  variant: gocart1000
+  pose:
+  - 39.2
+  - 9.85
+  - 0
+  api: 8362
+- id: gocart1500
+  repo: gocart_robot
+  variant: gocart1500
+  pose:
+  - 3.2
+  - 11.25
+  - 0
+  api: 8372
 - id: gocart180
   repo: gocart_robot
   variant: gocart180
@@ -17,11 +33,11 @@ robots:
   - 19.3
   - 0
   api: 8352
-- id: mir250
-  repo: mir_robot
-  variant: mir250
+- id: omni300
+  repo: omni_robot
+  variant: omni300
   pose:
-  - 33.73
-  - 19.12
+  - 6.15
+  - 17.45
   - 0
-  api: 8322
+  api: 8332

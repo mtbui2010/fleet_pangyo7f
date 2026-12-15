@@ -20,4 +20,6 @@ places:
   door_front_02: door_front_02
   door_front_01: door_front_01
   hall_02: hall_02
+  hall_01: hall_01
+  door_front_06: door_front_06
 link: api

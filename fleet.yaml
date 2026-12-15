@@ -1,53 +1,55 @@
 source: make fleet, answers of the operator
-world_camera_url: http://127.0.0.1:8199
 robots:
-- id: mir250
-  url: http://127.0.0.1:8322
+- id: gocart1000
+  url: http://127.0.0.1:8362
   real: false
-  start_hint: null
-  travel: null
+- id: gocart1500
+  url: http://127.0.0.1:8372
+  real: false
 - id: gocart180
   url: http://127.0.0.1:8342
   real: false
-  start_hint: null
-  travel: null
 - id: gocart250
   url: http://127.0.0.1:8352
   real: false
-  start_hint: null
-  travel: null
+- id: omni300
+  url: http://127.0.0.1:8332
+  real: false
 places:
   door_front_02:
-    mir250: door_front_02
+    gocart1000: door_front_02
+    gocart1500: door_front_02
     gocart180: door_front_02
     gocart250: door_front_02
+    omni300: door_front_02
   door_front_01:
-    mir250: door_front_01
+    gocart1000: door_front_01
+    gocart1500: door_front_01
     gocart180: door_front_01
     gocart250: door_front_01
+    omni300: door_front_01
   hall_02:
-    mir250: hall_02
+    gocart1000: hall_02
+    gocart1500: hall_02
     gocart180: hall_02
     gocart250: hall_02
+    omni300: hall_02
+  hall_01:
+    gocart1000: hall_01
+    gocart1500: hall_01
+    gocart180: hall_01
+    gocart250: hall_01
+    omni300: hall_01
+  door_front_06:
+    gocart1000: door_front_06
+    gocart1500: door_front_06
+    gocart180: door_front_06
+    gocart250: door_front_06
+    omni300: door_front_06
 exclusive:
 - door_front_02
 - door_front_01
-per_robot_objects: []
+- door_front_06
 policy:
-  on_fail: continue_independent
   approval: auto
-  understand_with: first_idle
-  liveness_s: 10.0
-  order_words: []
-  sticky_chains: true
-  fleet_voice: true
-  robot_voice: 'off'
-  assign: first_idle
-  est_window: 5
-  wait_margin_s: 0.0
-  max_wait_s: 120.0
-  avoid_failing: false
-  health_k: 2
-  history_path: null
-  relay_run_questions: false
-  event_log: null
+world_camera_url: http://127.0.0.1:8199
