@@ -3,12 +3,18 @@ robots:
 - id: mir250
   url: http://127.0.0.1:8322
   real: false
+  start_hint: null
+  travel: null
 - id: gocart180
   url: http://127.0.0.1:8342
   real: false
+  start_hint: null
+  travel: null
 - id: gocart250
   url: http://127.0.0.1:8352
   real: false
+  start_hint: null
+  travel: null
 places:
   door_front_02:
     mir250: door_front_02
@@ -22,12 +28,25 @@ places:
     mir250: hall_02
     gocart180: hall_02
     gocart250: hall_02
-  hall_03:
-    mir250: hall_03
-    gocart180: hall_03
-    gocart250: hall_03
 exclusive:
 - door_front_02
 - door_front_01
+per_robot_objects: []
 policy:
+  on_fail: continue_independent
   approval: auto
+  understand_with: first_idle
+  liveness_s: 10.0
+  order_words: []
+  sticky_chains: true
+  fleet_voice: true
+  robot_voice: 'off'
+  assign: first_idle
+  est_window: 5
+  wait_margin_s: 0.0
+  max_wait_s: 120.0
+  avoid_failing: false
+  health_k: 2
+  history_path: null
+  relay_run_questions: false
+  event_log: null
