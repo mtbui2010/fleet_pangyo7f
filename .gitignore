@@ -1,0 +1,6 @@
+run/
+.venv/
+env.local.mk
+__pycache__/
+*.pyc
+*.egg-info/

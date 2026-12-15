@@ -1,0 +1,24 @@
+id: gocart250
+repo: gocart_robot
+variant: gocart250
+real: false
+pose:
+- 17.57
+- 19.3
+- 0
+slot: 5
+ports:
+  api: 8352
+  proof: 8151
+  proof_domain: 141
+  real: 8250
+  ros_domain: 131
+  scene: 9051
+  service: 8252
+ros_domain: 131
+places:
+  door_front_02: door_front_02
+  door_front_01: door_front_01
+  hall_02: hall_02
+  hall_03: hall_03
+link: api

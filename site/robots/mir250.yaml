@@ -1,0 +1,24 @@
+id: mir250
+repo: mir_robot
+variant: mir250
+real: false
+pose:
+- 33.73
+- 19.12
+- 0
+slot: 2
+ports:
+  api: 8322
+  proof: 8121
+  proof_domain: 81
+  real: 8220
+  ros_domain: 71
+  scene: 9021
+  service: 8222
+ros_domain: 71
+places:
+  door_front_02: door_front_02
+  door_front_01: door_front_01
+  hall_02: hall_02
+  hall_03: hall_03
+link: api

@@ -1,0 +1,29 @@
+name: pangyo7f
+distro: humble
+approval: auto
+manager_url: http://127.0.0.1:8100
+exclusive:
+- door_front_02
+- door_front_01
+repos_dir: /media/cwroh-b/ws/workdir
+box:
+  container: sim_humble
+  workdir: /workdir
+  python:
+    mir_robot: /envs/mir_venv/bin/python
+    gocart_robot: /envs/gocart_venv/bin/python
+  pythonpath:
+  - embodiplan
+  - '{repo}'
+  - robot_body
+  - robot_agent
+  env:
+    ROS: '0'
+    ROBOT_AGENT_ROS: 'off'
+  variant_env:
+  - ROBOT
+  - GOCART_ROBOT_VARIANT
+  serve_module: '{repo}.serve'
+  serve_args:
+  - --camera-kind
+  - http

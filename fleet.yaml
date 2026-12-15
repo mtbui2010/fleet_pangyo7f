@@ -1,0 +1,33 @@
+source: make fleet, answers of the operator
+robots:
+- id: mir250
+  url: http://127.0.0.1:8322
+  real: false
+- id: gocart180
+  url: http://127.0.0.1:8342
+  real: false
+- id: gocart250
+  url: http://127.0.0.1:8352
+  real: false
+places:
+  door_front_02:
+    mir250: door_front_02
+    gocart180: door_front_02
+    gocart250: door_front_02
+  door_front_01:
+    mir250: door_front_01
+    gocart180: door_front_01
+    gocart250: door_front_01
+  hall_02:
+    mir250: hall_02
+    gocart180: hall_02
+    gocart250: hall_02
+  hall_03:
+    mir250: hall_03
+    gocart180: hall_03
+    gocart250: hall_03
+exclusive:
+- door_front_02
+- door_front_01
+policy:
+  approval: auto
