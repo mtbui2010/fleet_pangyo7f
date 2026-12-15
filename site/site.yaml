@@ -14,7 +14,7 @@ box:
   python:
     mir_robot: /envs/mir_venv/bin/python
     gocart_robot: /envs/gocart_venv/bin/python
-    omni_robot: /envs/omni_venv/bin/python
+    omni_robot: /envs/gocart_venv/bin/python   # assumed: /envs/omni_venv does not exist in sim_humble; the world runs omni in gocart_venv
   pythonpath:
   - embodiplan
   - '{repo}'
