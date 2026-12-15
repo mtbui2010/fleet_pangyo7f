@@ -1,0 +1,17 @@
+{
+ "source": "written by hand for fleet_pangyo7f (README.md: why two sets)",
+ "presets": [
+  {
+   "name": "default",
+   "text": "[\nrobot: mir250\ngoto_place::hall_02\n---\nrobot: gocart180\ngoto_place::door_front_02\n---\nrobot: gocart250\ngoto_place::door_front_01\n]\n",
+   "check": "not_checked",
+   "saved_epoch": 0
+  },
+  {
+   "name": "known_failing",
+   "text": "[\nrobot: mir250\ngoto_place::hall_02\n---\nrobot: gocart180\ngoto_place::door_front_01\n---\nrobot: gocart250\ngoto_place::door_front_02\n]\n",
+   "check": "not_checked",
+   "saved_epoch": 0
+  }
+ ]
+}
