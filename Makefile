@@ -19,7 +19,10 @@ ifdef ISAAC
 ISAAC_WORLD = $(MAKE) -C $(ROBOT_BODY_DIR) IN=box SIM= WORLD=$(CURDIR)/worlds/five_robots_7f/world_isaac.yaml
 # never fall back to the MuJoCo world when Isaac does not answer
 SIM_WORLD = { echo "the Isaac world does not answer: see the run-world output"; exit 1; }
+# `make run` calls make again under its verdict tool: only that inner run starts the world
+ifndef RUN_VERDICT_WRAP
 run: isaac-world
+endif
 stop: isaac-world-stop
 .PHONY: isaac-world isaac-world-stop
 isaac-world:
