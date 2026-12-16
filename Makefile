@@ -2,8 +2,9 @@
 # make run SIM=procs|world|isaac  (simulators + manager)   make run CONFIRM_REAL=1  (the REAL fleet)   make help
 FLEET_NAME := pangyo7f
 ROBOT_FLEET_DIR ?= /media/cwroh-b/ws/workdir/robot_fleet
-# SIM=isaac is the SIM=world fleet on the Isaac world; set before the include, which reads SIM
-ifeq ($(SIM),isaac)
+# SIM=isaac is the SIM=world fleet on the Isaac world; set before the include, which reads SIM.
+# "issac" works too: the robot declarations name the backend so
+ifneq ($(filter isaac issac,$(SIM)),)
 override SIM := world
 ISAAC := 1
 endif
