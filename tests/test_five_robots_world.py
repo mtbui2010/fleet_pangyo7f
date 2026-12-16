@@ -245,22 +245,15 @@ def test_the_omni_looks_like_its_cad_and_the_world_physics_is_that_of_the_primit
 # ---- the Isaac twin (world_isaac.yaml) ---------------------------------------------------------------------------------
 
 ISAAC = WORLD.with_name("world_isaac.yaml")
-# service ports of the Isaac world, apart from the MuJoCo world's so that both can run at once
-ISAAC_PORTS = {"omni300": 8442, "gocart180": 8452, "gocart250": 8462, "gocart1000": 8472, "gocart1500": 8482}
-
-
-def test_the_isaac_world_is_the_same_world_on_other_ports():
+def test_the_isaac_world_is_the_same_world_on_the_same_ports():
     mujoco_world, isaac = (yaml.safe_load(path.read_text(encoding="utf-8")) for path in (WORLD, ISAAC))
     assert isaac["world"].pop("engine") == "isaac"
-    cameras_port = isaac["world"].pop("cameras_port")
+    # the camera port is the default in world.yaml, written out in the Isaac file
+    assert isaac["world"].pop("cameras_port") == WORLD_CAMERA_PORT
     assert isaac["world"] == mujoco_world["world"]
     for entry, original in zip(isaac["robots"], mujoco_world["robots"], strict=True):
         assert entry.pop("backend") == "issac" and entry.pop("driver_class").endswith("Driver")
-        assert entry.pop("port") == ISAAC_PORTS[entry["name"]]
-        original.pop("port")
         assert entry == original
-    taken = {port for _, _, port, _ in FIVE.values()} | {WORLD_CAMERA_PORT}
-    assert not taken & {*ISAAC_PORTS.values(), cameras_port}
 
 
 def test_the_isaac_world_reads_with_the_isaac_scenes(siblings):

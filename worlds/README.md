@@ -61,9 +61,9 @@ It sits beside `worlds/three_robots_7f` and uses that world's wall fragment (`..
 
 ## The same world on Isaac (`worlds/five_robots_7f/world_isaac.yaml`)
 
-`engine: isaac`, service ports 8442 (omni300), 8452, 8462, 8472, 8482 (GoCarts 180..1500), camera 8492, so the MuJoCo
-world can stay up. Needs the box `sim_jazzy` with a free GPU:
-`make -C ../robot_body run-world IN=box WORLD=$PWD/worlds/five_robots_7f/world_isaac.yaml OMNI_KIT_ACCEPT_EULA=YES`
+`engine: isaac`, the same ports as `world.yaml` (8232..8272, camera 8199), so one of the two runs at a time. Needs the box
+`sim_jazzy` with a free GPU. From this repo:
+`make run SIM=isaac OMNI_KIT_ACCEPT_EULA=YES`, and `make stop SIM=isaac` to stop.
 
 - Run once 2026-12-17 (started with `box exec`, the unmerged caster fix of gocart_robot): parity 334 / 0, real-time
   factor 1.0, 2865 MiB GPU memory, 11 cameras at 3 Hz, all five moved. Turns of the GoCarts and straight moves of the

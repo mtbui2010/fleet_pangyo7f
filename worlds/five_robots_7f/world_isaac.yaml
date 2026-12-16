@@ -1,10 +1,10 @@
 # world.yaml on the Isaac engine: the same five robots, poses, walls and top-down camera in ONE Isaac process (GPU).
-#   make -C ../robot_body run-world IN=box WORLD=$PWD/worlds/five_robots_7f/world_isaac.yaml OMNI_KIT_ACCEPT_EULA=YES
+#   make run SIM=isaac OMNI_KIT_ACCEPT_EULA=YES
 # Each robot takes its repo's `issac` scene; driver_class names the MuJoCo class (the engine replaces the physics).
-# Ports 8442..8482 and camera 8492, so that the MuJoCo world (8232..8272, 8199) can stay up. A test compares the files.
+# The same ports as world.yaml, where the fleet looks for them: run one of the two. A test compares the files.
 world:
   engine: isaac
-  cameras_port: 8492
+  cameras_port: 8199
   fragment: ../three_robots_7f/floor7f_visible.xml
   floor: {center: [22.0, 10.0], half: [32.0, 24.0]}
   lidar_rays: false
@@ -21,7 +21,7 @@ robots:
     backend: issac
     driver_class: omni_robot.driver:OmniDriver
     slot: 3
-    port: 8442
+    port: 8232
     prefix: omni_
     pose: [6.15, 17.45, 0, 0]
     camera_views: &overview {overview: {pos: [-1.0, -1.0, 6.5], lookat: [0.0, 0.0, 0.0], fovy: 32, width: 640, height: 480}}
@@ -31,7 +31,7 @@ robots:
     backend: issac
     driver_class: gocart_robot.driver:GocartDriver
     slot: 4
-    port: 8452
+    port: 8242
     prefix: g180_
     pose: [18.27, 4.60, 0, 0]
     camera_views: *overview
@@ -41,7 +41,7 @@ robots:
     backend: issac
     driver_class: gocart_robot.driver:GocartDriver
     slot: 5
-    port: 8462
+    port: 8252
     prefix: g250_
     pose: [17.57, 19.30, 0, 0]
     camera_views: *overview
@@ -51,7 +51,7 @@ robots:
     backend: issac
     driver_class: gocart_robot.driver:GocartDriver
     slot: 6
-    port: 8472
+    port: 8262
     prefix: g1000_
     pose: [39.20, 9.85, 0, 0]
     camera_views: *overview
@@ -61,7 +61,7 @@ robots:
     backend: issac
     driver_class: gocart_robot.driver:GocartDriver
     slot: 7
-    port: 8482
+    port: 8272
     prefix: g1500_
     pose: [3.20, 11.25, 0, 0]
     camera_views: *overview
