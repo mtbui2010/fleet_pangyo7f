@@ -1,5 +1,9 @@
 # Changelog
 
+## The five-robot world on Isaac: `worlds/five_robots_7f/world_isaac.yaml`
+- A second world file: the same robots, poses, walls and top-down camera with `engine: isaac`, ports 8442..8482 and camera 8492 (the MuJoCo file is unchanged). The world copy of omni300 declares its `issac` scene.
+- Needs a gocart_robot whose Isaac scenes raise the casters. No fleet file points at it yet.
+
 ## Omni300 looks like its CAD in the five-robot world
 - The world copy loads `omni_robot/sim/scenes/omni300_display.xml` (display mesh; collision, mass, map and motion as before, tested). Needs an omni_robot with that file.
 
