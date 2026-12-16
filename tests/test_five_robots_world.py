@@ -3,10 +3,12 @@
 Static only: the world file is read, the plans are checked and the model is compiled in this process; no
 world server, no port, no container. Every robot repo it names is read from beside this repo and the test is
 skipped when one is absent (the suite does not depend on a sibling)."""
+import dataclasses
 import math
 from collections import namedtuple
 from pathlib import Path
 
+import numpy as np
 import pytest
 import yaml
 
@@ -201,3 +203,40 @@ def test_every_world_in_worlds_reads_and_passes_the_static_checks(world, sibling
             pytest.skip(f"{folder.name} is not beside this repo")
     plans, options = read_config(world)
     check_plans(plans, lidar_rays=bool(options.get("lidar_rays", False)))
+
+
+def test_the_omni_looks_like_its_cad_and_the_world_physics_is_that_of_the_primitive_scene(five):
+    plans, options = five
+    omni = by_name(plans)["omni300"]
+    # the same world with the omni's primitive scene: what the mesh must not change
+    primitive = dataclasses.replace(omni, scene=omni.scene.with_name("omni300.xml"))
+    plain_plans = tuple(primitive if plan is omni else plan for plan in plans)
+    shown, plain = (compose.build(each, options.get("fragment"), options.get("floor"))[0] for each in (plans, plain_plans))
+
+    def colliding(model):
+        keep = (model.geom_contype != 0) | (model.geom_conaffinity != 0)
+        return [array[keep] for array in (model.geom_type, model.geom_bodyid, model.geom_size, model.geom_pos,
+                                          model.geom_quat, model.geom_contype, model.geom_conaffinity, model.geom_friction)]
+
+    def driven(model):
+        data = mujoco.MjData(model)
+        data.ctrl[:] = 0.3  # every actuator of every robot
+        for _ in range(500):
+            mujoco.mj_step(model, data)
+        return data.qpos
+
+    meshes = [g for g in range(shown.ngeom)
+              if shown.geom(g).name.startswith("omni_") and shown.geom_type[g] == mujoco.mjtGeom.mjGEOM_MESH]
+    assert len(meshes) == 5  # the body and the four wheels
+    assert not shown.geom_contype[meshes].any() and not shown.geom_conaffinity[meshes].any()
+    assert shown.geom("omni_chassis").rgba[3] == 0  # the box stays for the physics, unseen
+    assert all(np.array_equal(a, b) for a, b in zip(colliding(shown), colliding(plain), strict=True))
+    for name in ("body_mass", "body_inertia", "body_ipos", "jnt_type", "jnt_axis", "dof_damping", "actuator_gainprm"):
+        assert np.array_equal(getattr(shown, name), getattr(plain, name)), name
+    assert np.array_equal(driven(shown), driven(plain))
+    maps = []
+    for model in (shown, plain):
+        data = mujoco.MjData(model)
+        mujoco.mj_forward(model, data)
+        maps.append(occupancy_from_model(model, data, omni.declaration.backend.physics["map_resolution"]))
+    assert maps[0] == maps[1]

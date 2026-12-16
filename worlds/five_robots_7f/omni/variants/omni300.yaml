@@ -8,5 +8,6 @@ capabilities:
     footprint_radius: {value: 0.6679, source: assumed,
                        ref: "CAD 00_total_assy_Omni300_asm.stp (sha256 96684b39a119e0574a41793ca4249c861629a06debcf163c94b2b9e7fc18c97c), read 2026-12-15: farthest corner of any part bounding box from the middle of the four wheel centres, seen from above (the corner sensor covers); DERIVED from the boxes, not a CAD dimension"}
 backends:
-  # the robot repo's own scene (not a copy): it has the same timestep, <option> and <visual> as the gocart scenes
-  mujoco: {scene: ../../../../omni_robot/sim/scenes/omni300.xml}  # relative to omni/, so to the folder of the repos
+  # the robot repo's own scene (not a copy): it has the same timestep, <option> and <visual> as the gocart scenes.
+  # _display = the box scene plus the CAD mesh, display only (needs an omni_robot that has the file)
+  mujoco: {scene: ../../../../omni_robot/sim/scenes/omni300_display.xml}  # relative to omni/, so to the folder of the repos
