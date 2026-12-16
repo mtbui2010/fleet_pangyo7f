@@ -43,3 +43,6 @@ frames: {map: map, base: base_link}
 backends:
   fake: {driver: fake, transport: inproc}
   mujoco: {driver: "omni_robot.driver:build", transport: inproc, physics: {map_resolution: 0.06}}
+  # issac: as omni_robot declares it; needs the GPU and has never run. timestep and camera_hz are assumed.
+  issac: {driver: "omni_robot.isaac_driver:build", transport: inproc,
+          physics: {map_resolution: 0.06, timestep: 0.01, camera_hz: 3}}
