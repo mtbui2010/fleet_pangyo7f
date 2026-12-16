@@ -1,0 +1,53 @@
+# Yujin Robot GoCart family declaration (robot_body docs/contract.md): what GoCart 180 and GoCart 250 SHARE.
+# Neutral on purpose: the size, the mass, the payload and the model of a build are in variants/<variant>.yaml
+# and gocart_robot/configs/variants/<variant>.json. ROBOT=<variant> selects one.
+#
+# DATA RULE: every figure is a vendor figure with its URL, or an assumption with its reason; nothing is invented.
+# The vendor pages (https://yujinrobot.com/en/products/standard-amr/gocart180 and .../gocart250) answered 404 when
+# this was written, so every vendor figure below is SECONDARY (a search summary of those pages, never read directly).
+# The profile format only knows `sourced` and `assumed`, so a secondary figure is `assumed` and says SECONDARY in its ref.
+# A real robot is REFUSED because no real backend exists below (the flag allow_assumed_limits is not read by the base).
+robot: gocart
+default_variant: gocart180
+# The sim's ROS keys, the port slot and the wheel joints are in the profile; capabilities.joints.profile cannot point there
+# (a base has no `joints` capability), so the top-level `profile:` does (as in mir_robot).
+profile: profile/gocart.yaml
+capabilities:
+  base:  # a differential drive (GoCart 180: secondary; GoCart 250: assumed, sim only)
+    max_linear_speed: {value: 1.0, source: assumed,
+                       ref: "SECONDARY (unverified search summary of https://yujinrobot.com/en/products/standard-amr/gocart180 and .../gocart250): max speed 1 m/s for both"}
+    max_angular_speed: {value: 1.0, source: assumed,
+                        ref: "NOT FOUND in the vendor pages; the sim needs a value; the 1 rad/s that mir_robot also uses for its sim planner, not a GoCart figure"}
+    max_relative_distance: {value: 1.0, source: assumed, ref: "NOT FOUND (vendor); cautious limit of one relative move in the sim"}
+    max_relative_rotation: {value: 3.1416, source: assumed, ref: "NOT FOUND (vendor); half a turn per move, a cautious sim limit"}
+    position_tolerance: {value: 0.04, source: assumed,
+                         ref: "NOT FOUND (vendor gives no accuracy); goal tolerance of the sim's own controller"}
+    yaw_tolerance: {value: 0.06, source: assumed,
+                    ref: "NOT FOUND (vendor gives no accuracy); goal tolerance of the sim's own controller"}
+    wheel_radius: {value: 0.1, source: assumed,
+                   ref: "NOT FOUND (vendor); geometry of the sim model sim/scenes/<variant>.xml (axle height), not a GoCart figure"}
+    timeout:
+      factor: {value: 2.0, source: assumed, ref: twice the expected duration}
+      margin_s: {value: 3.0, source: assumed, ref: start and stop margin}
+      settle_s: {value: 5.0, source: assumed, ref: "sim value, NOT a vendor figure: the longest pause at a corner (a turn in place) that must not count as stuck on a 70 m route of 14 corners"}
+  camera:
+    cameras:
+      front_cam:  # on the robot
+        width: {value: 320, source: assumed, ref: "sim image size, not a vendor figure"}
+        height: {value: 240, source: assumed, ref: "sim image size, not a vendor figure"}
+      overview:  # follows the robot from outside
+        width: {value: 320, source: assumed, ref: "sim image size, not a vendor figure"}
+        height: {value: 240, source: assumed, ref: "sim image size, not a vendor figure"}
+    max_age_s: {value: 1.0, source: assumed, ref: an older frame is stale}
+safety:
+  max_state_age_s: {value: 0.5, source: assumed, ref: an older state is lost (sim value)}
+  stop_timeout_s: {value: 2.0, source: assumed, ref: "time to stand still after stop (sim value); NOT FOUND in the vendor pages"}
+frames: {map: map, base: base_link}
+# Only the environment differs between backends. No real backend: no real robot is wired.
+backends:
+  fake: {driver: fake, transport: inproc}
+  mujoco: {driver: "gocart_robot.driver:build", transport: inproc, physics: {map_resolution: 0.06}}  # 0.05 m would pass the 1e6 cells of the planner for the 61 x 45 m building
+  # issac: a live Isaac stage derived from the compiled scene (robot_body docs/isaac_service.md); needs the GPU.
+  # Wired but NEVER RUN for GoCart (docs/not_verified.md). Same map resolution as mujoco.
+  issac: {driver: "gocart_robot.isaac_driver:build", transport: inproc,
+          physics: {map_resolution: 0.06, timestep: 0.01, camera_hz: 3}}

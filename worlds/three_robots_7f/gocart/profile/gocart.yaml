@@ -1,0 +1,55 @@
+# gocart (Yujin Robot GoCart 180 and 250) as ONE RobotProfile (robot_body docs/profile.md): the two wheels of the sim model,
+# a ready pose, the port slot. What differs between the two builds (size, mass, payload) is in variants/ and configs/variants/.
+# DATA RULE: a figure is a vendor figure with its URL or an assumption with its reason. The vendor pages answered 404, so
+# every vendor figure is SECONDARY (a search summary), written `assumed` because the format has no third origin.
+# `allow_assumed_limits: false` is the intent; robot_body's joint backends read it, its base does not. Real is refused because no real backend exists.
+# Check it with: python -m robot_body.profile check profile/gocart.yaml
+name: gocart
+extends: null
+joints:  # ORDER = /joint_states order; the two wheels of the sim models
+  - name: wheel_left
+    kind: revolute
+    unit: rad
+    lower: {value: -1000.0, source: assumed, ref: a wheel turns without end; the number is a large stand-in}
+    upper: {value: 1000.0, source: assumed, ref: a wheel turns without end; the number is a large stand-in}
+    home: {value: 0.0, source: assumed, ref: the sim model starts with the wheels at zero}
+    max_velocity: {value: 20.0, source: assumed, ref: "NOT FOUND (vendor); sim value: twice the wheel speed of 1 m/s at the assumed wheel radius 0.1 m (10 rad/s)"}
+  - name: wheel_right
+    kind: revolute
+    unit: rad
+    lower: {value: -1000.0, source: assumed, ref: a wheel turns without end; the number is a large stand-in}
+    upper: {value: 1000.0, source: assumed, ref: a wheel turns without end; the number is a large stand-in}
+    home: {value: 0.0, source: assumed, ref: the sim model starts with the wheels at zero}
+    max_velocity: {value: 20.0, source: assumed, ref: "NOT FOUND (vendor); sim value: twice the wheel speed of 1 m/s at the assumed wheel radius 0.1 m (10 rad/s)"}
+# no `poses`: robot.yaml points at this profile and a named pose would have to name joints the base does not declare
+cameras:
+  - name: front_cam
+    topic: {value: /front_cam/image, source: assumed, ref: "NOT FOUND (vendor topics); the sim's own name"}
+    size_wh: {value: [320, 240], source: assumed, ref: same size as robot.yaml}
+  - name: overview
+    topic: {value: /overview/image, source: assumed, ref: "NOT FOUND (vendor topics); the sim's own name"}
+    size_wh: {value: [320, 240], source: assumed, ref: same size as robot.yaml}
+contract:
+  joint_states_topic: {value: /joint_states, source: assumed, ref: "NOT FOUND (vendor API, SDK and ROS names); the sim's own name"}
+  command_topic: {value: /cmd_vel, source: assumed, ref: "NOT FOUND (vendor API, SDK and ROS names); the sim's own name"}
+  # The ROS topics the SIM publishes like a real robot would (rule R14, robot_body docs/simros.md).
+  joint_states_hz: {value: 100, source: assumed, ref: "sim rate, not a vendor figure"}
+  controllers: {value: {wheels_controller: [wheel_left, wheel_right]}, source: assumed, ref: sim controller (one per group of joints)}
+  odom_topic: {value: /odom, source: assumed, ref: "NOT FOUND (vendor); the sim's own name"}
+  odom_hz: {value: 100, source: assumed, ref: "sim rate, not a vendor figure"}
+  estop_topic: {value: /estop/state, source: assumed, ref: the agent's retained topic}
+  camera_hz: {value: 10, source: assumed, ref: "sim rate, not a vendor figure"}
+  # no scan_topic: the vendor names a 3D LiDAR (no model, SECONDARY) and the sim model has none
+ports:
+  slot: {value: 4, source: assumed, ref: "the lowest free slot when this robot was generated (docs/ports.md); slots 0 kcare, 1 aiworker, 2 mir were taken, 5 is kept for a second GoCart sim (nothing uses it yet)"}
+capabilities: [camera]
+allow_assumed_limits: false  # intent only, see docs/ROBOT_CARD.md
+tool:  # kinematics; a wheeled base has no tool, so both are unknown
+  base_frame: {value: base_link, source: assumed, ref: the body of sim/scenes/<variant>.xml}
+  tool_link: {value: null, source: assumed, ref: no arm on a GoCart (a cart base; the 250 has optional top modules, SECONDARY)}
+hardware_facts:  # free tree of facts: every leaf is {value, source, ref}
+  arms:
+    count: {value: 0, source: assumed, ref: "no arm in the vendor's product list for GoCart 180/250 (SECONDARY, https://yujinrobot.com/en/products/standard-amr)"}
+  max_speed_mps: {value: 1.0, source: assumed, ref: "SECONDARY (unverified): https://yujinrobot.com/en/products/standard-amr/gocart180 and .../gocart250, 1 m/s"}
+  poses:
+    ready: {value: wheels at zero, source: assumed, ref: a base has no arm pose}

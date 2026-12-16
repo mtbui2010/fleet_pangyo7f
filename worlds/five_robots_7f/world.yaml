@@ -1,0 +1,62 @@
+# Five robots (gocart180, gocart250, gocart1000, gocart1500, omni300; no MiR) in ONE MuJoCo world on the Pangyo 7F floor,
+# with a top-down world camera. The world of the fleet fleet_pangyo7f (`make run SIM=world`); worlds/README.md. File format:
+# robot_body docs/multi_world.md. Paths are relative to this file, so it runs on the host and in the box sim_humble (/workdir).
+# The four GoCarts use the declarations and scenes of gocart_robot as they are. omni/ is a world-side copy of omni_robot's
+# robot.yaml with `holonomic` and `map_resolution` 0.06 (its scene is the repo's own); no robot repo is edited. The five repo
+# scenes already agree on timestep (0.002), <option> and <visual>, so no scene is copied. Start poses are the fleet's (assumed).
+world:
+  fragment: ../three_robots_7f/floor7f_visible.xml  # the 7F walls (geom group 2, drawn by the camera), shared with that world
+  floor: {center: [22.0, 10.0], half: [32.0, 24.0]}  # the 7F fragment has walls only
+  lidar_rays: false
+  watchdog_s: 30.0  # a route plan holds a robot's lock for seconds; the default 2 s marks the robot hung
+  realtime: true
+  python_path: [../../../omni_robot, ../../../gocart_robot]  # the backends of the robots below
+  # names for the pictures and the map; refused unless the file states this map_id and frame (assumed places)
+  places: {file: ../../../pangyo_7f_world/places.yaml, map_id: pangyo_7f_v1, frame: pangyo_7f}
+  cameras:
+    # 21:9 view straight down from 80 m with a narrow fovy: x -4..52, y 0..24 m, all start poses and goals
+    - {name: topdown, pos: [24.0, 12.0, 80.0], lookat: [24.0, 12.0, 0.0], fovy: 17.1, width: 1344, height: 576}
+robots:
+  # port = the slot's `issac` API port (python -m robot_body.ports show --slot S --distro humble --mode issac): the same
+  # numbers as the fleet's thin services (its manager-side API port is that + 100). The slot's mujoco port stays free.
+  - name: omni300
+    declaration: omni/robot.yaml
+    variant: omni300
+    slot: 3
+    port: 8232
+    prefix: omni_
+    pose: [6.15, 17.45, 0, 0]  # planar base: yaw 0 (its slide axes are the frame's)
+    # the robot's own overview camera, moved almost above it, well over the 2.7 m walls
+    camera_views: &overview {overview: {pos: [-1.0, -1.0, 6.5], lookat: [0.0, 0.0, 0.0], fovy: 32, width: 640, height: 480}}
+  - name: gocart180
+    declaration: ../../../gocart_robot/robot.yaml
+    variant: gocart180
+    slot: 4
+    port: 8242
+    prefix: g180_
+    pose: [18.27, 4.60, 0, 0]
+    camera_views: *overview
+  - name: gocart250
+    declaration: ../../../gocart_robot/robot.yaml
+    variant: gocart250
+    slot: 5
+    port: 8252
+    prefix: g250_
+    pose: [17.57, 19.30, 0, 0]
+    camera_views: *overview
+  - name: gocart1000
+    declaration: ../../../gocart_robot/robot.yaml
+    variant: gocart1000
+    slot: 6
+    port: 8262
+    prefix: g1000_
+    pose: [39.20, 9.85, 0, 0]
+    camera_views: *overview
+  - name: gocart1500
+    declaration: ../../../gocart_robot/robot.yaml
+    variant: gocart1500
+    slot: 7
+    port: 8272
+    prefix: g1500_
+    pose: [3.20, 11.25, 0, 0]
+    camera_views: *overview

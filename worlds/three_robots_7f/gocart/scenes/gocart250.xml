@@ -1,0 +1,41 @@
+<!-- GoCart 250, primitives only, SIM ONLY. Mass 210 kg is a SECONDARY figure
+     (https://yujinrobot.com/en/products/standard-amr/gocart250, unverified). The body 0.9492 x 0.7619 x 0.42 m is ASSUMED:
+     the GoCart 180 body (0.73 x 0.525 m) scaled by the deck ratio (840/646 long, 640/441 wide), the 250's real size is not
+     in the vendor pages. The wheel radius 0.10 m, the track 0.622 m, the ground clearance 0.05 m (a narrow 0.02 m wheel: a wide one scrubs and cannot turn in place), the casters and the
+     camera places are ASSUMED sim geometry. -->
+<mujoco model="gocart250">
+  <compiler angle="radian"/>
+  <option timestep="0.005" integrator="implicitfast" cone="elliptic" impratio="10"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.5 0.5 0.5"/>
+    <rgba rangefinder="0 0 0 0"/>
+  </visual>
+  <worldbody>
+    <light pos="0 0 3"/>
+    <geom name="floor" type="plane" size="4 4 0.1" friction="1 0.005 0.0001" rgba="0.6 0.6 0.6 1"/>
+    <body name="base_link" pos="0 0 0.1">
+      <freejoint name="base_free"/>
+      <!-- trackcom: follows the robot's centre of mass from behind and above, never turning with it, so it sees it anywhere -->
+      <camera name="overview" mode="trackcom" pos="-2 -2 2.4" xyaxes="0.707 -0.707 0 0.444 0.444 0.808"/>
+      <!-- top at 0.42 m above the floor, bottom 0.05 m above it -->
+      <geom name="chassis" type="box" pos="0 0 0.135" size="0.4746 0.38095 0.185" mass="210" rgba="0.2 0.4 0.6 1"/>
+      <geom name="front_caster" type="sphere" pos="0.39 0 -0.07" size="0.03" mass="0.2" condim="1" priority="1"/>
+      <geom name="back_caster" type="sphere" pos="-0.39 0 -0.07" size="0.03" mass="0.2" condim="1" priority="1"/>
+      <camera name="front_cam" pos="0.48 0 0.25" xyaxes="0 -1 0 0 0 1" fovy="60"/>
+      <body name="left" pos="0 0.311 0">
+        <joint name="wheel_left" axis="0 1 0" damping="0.1"/>
+        <geom name="left_wheel" type="cylinder" size="0.1 0.01" euler="1.5708 0 0" mass="0.5" rgba="0.1 0.1 0.1 1"/>
+      </body>
+      <body name="right" pos="0 -0.311 0">
+        <joint name="wheel_right" axis="0 1 0" damping="0.1"/>
+        <geom name="right_wheel" type="cylinder" size="0.1 0.01" euler="1.5708 0 0" mass="0.5" rgba="0.1 0.1 0.1 1"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <!-- forcerange: ASSUMED torque limit per wheel in N m, see BODY.wheel_torque_limit_nm in configs/variants/gocart250.json -->
+    <velocity name="wheel_left" joint="wheel_left" kv="50" forcerange="-103 103"/>
+    <velocity name="wheel_right" joint="wheel_right" kv="50" forcerange="-103 103"/>
+  </actuator>
+</mujoco>

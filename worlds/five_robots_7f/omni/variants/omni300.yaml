@@ -1,0 +1,12 @@
+# omni300: only what differs from ../robot.yaml (footprint and model; the body data are in
+# omni_robot/configs/variants/omni300.json, group BODY). The numbers come from the 3D CAD and are kept, with file name,
+# sha256 and date, in omni_robot/configs/cad_numbers.json (the STEP file is not in the repo; sim/stps/ is ignored).
+extends: ../robot.yaml
+status: supported
+capabilities:
+  base:
+    footprint_radius: {value: 0.6679, source: assumed,
+                       ref: "CAD 00_total_assy_Omni300_asm.stp (sha256 96684b39a119e0574a41793ca4249c861629a06debcf163c94b2b9e7fc18c97c), read 2026-12-15: farthest corner of any part bounding box from the middle of the four wheel centres, seen from above (the corner sensor covers); DERIVED from the boxes, not a CAD dimension"}
+backends:
+  # the robot repo's own scene (not a copy): it has the same timestep, <option> and <visual> as the gocart scenes
+  mujoco: {scene: ../../../../omni_robot/sim/scenes/omni300.xml}  # relative to omni/, so to the folder of the repos

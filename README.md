@@ -5,6 +5,7 @@ A fleet of five simulated robots on the Pangyo 7F map, for `robot_fleet`, made b
 - `fleet.yaml`: what the manager loads (robots, logical places, policy). `site/`: the site layer (`site.yaml`) and one file per robot.
 - `make run SIM=procs` (a simulator process per robot) or `SIM=world` (one shared world), then the manager.
 - `make run CONFIRM_REAL=1`: the REAL fleet. It needs `CONFIRM_REAL=1` and is refused when a real robot meets `approval: auto`.
+- `worlds/`: the robot_body world files of `SIM=world` (`five_robots_7f`, used; `three_robots_7f`, older): `worlds/README.md`.
 - `make list | add | edit ID=x | delete ID=x`: change the robots; a running manager gets the same change (409 puts the files back).
 - `make status | logs | stop | terminate PORT=8100`.
 
@@ -47,5 +48,5 @@ The map is the 2D slice (walls 0.2-1.5 m high); the MuJoCo world has its own wal
 
 - gocart_robot maps only `door_front_02`, `door_front_01` and `hall_02` (`WORLD.env_places` in its `skill_configs_override.json`): a goal to `hall_01` or `door_front_06`
   ends `absent` for gocart1500 and omni300 until that repo maps them. omni_robot has no `WORLD` or `MAP` at all (only `spot_a`, `spot_b`): `goto` to any Pangyo place ends `absent`.
-- `site/world.yaml` is `assumed` and not in robot_body's world format; the world file `robot_body/worlds/three_robots_7f/world.yaml` still has three robots (mir250 included) and is not changed here.
+- `site/world.yaml` is `assumed` and not in robot_body's world format; the older world file `worlds/three_robots_7f/world.yaml` still has three robots (mir250 included); the fleet does not use it.
 - `site/site.yaml` `box.python` got `omni_robot: /envs/omni_venv/bin/python`: the name follows the `<robot>_venv` rule of robot_body, `assumed`, not checked in the box.

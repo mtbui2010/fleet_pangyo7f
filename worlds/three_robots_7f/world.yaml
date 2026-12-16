@@ -1,0 +1,38 @@
+# Three robots (mir250, gocart180, gocart250) in ONE MuJoCo world on the Pangyo 7F floor, with a top-down world camera.
+# Paths are relative to this file, so the same file runs on the host and in the box sim_humble (/workdir).
+# The gocart declaration is a copy of the L3 one (robot_body verify/isaac_mw/l3/gocart): its scenes carry the MiR's cone/impratio and
+# <visual> (one world needs equal options, l3/refusals.txt items 1 and 2) and timestep 0.005 as the MiR (one world, one timestep).
+world:
+  fragment: floor7f_visible.xml  # the 7F walls, copied into geom group 2 so that the camera draws them
+  floor: {center: [22.0, 10.0], half: [32.0, 24.0]}  # the 7F fragment has walls only
+  lidar_rays: false
+  watchdog_s: 30.0  # a route plan holds a robot's lock for seconds; the default 2 s marks the robot hung
+  realtime: true
+  cameras:
+    # 16:9 view straight down from 80 m with a narrow fovy (almost no perspective): x 14..52, y 0..21.4 m
+    - {name: topdown, pos: [33.0, 10.7, 80.0], lookat: [33.0, 10.7, 0.0], fovy: 15.2, width: 960, height: 540}
+robots:
+  - name: mir
+    declaration: ../../../mir_robot/robot.yaml
+    variant: mir250
+    slot: 2
+    port: 8222  # 8221 is served by mir_humble (host network)
+    prefix: mir_
+    pose: [33.73, 19.12, 0, 0]
+    rename: {actuator: {left_wheel: wheel_left, right_wheel: wheel_right}}
+    allow_bind_override: true
+    allow_overrides: [scan]
+  - name: g180
+    declaration: gocart/robot.yaml
+    variant: gocart180
+    slot: 4
+    port: 8242
+    prefix: g180_
+    pose: [18.27, 4.60, 0, 0]  # door_front_04
+  - name: g250
+    declaration: gocart/robot.yaml
+    variant: gocart250
+    slot: 5
+    port: 8252
+    prefix: g250_
+    pose: [17.57, 19.30, 0, 0]  # door_front_07

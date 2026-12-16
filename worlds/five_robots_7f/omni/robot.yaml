@@ -1,0 +1,45 @@
+# omni family declaration (robot_body docs/contract.md): what the Omni robots SHARE. Neutral on purpose: the size, the
+# footprint and the model of a build are in variants/<variant>.yaml and omni_robot/configs/variants/<variant>.json.
+# ROBOT=<variant> selects one; omni300 is the only one today (read from the 3D CAD).
+#
+# DATA RULE: a figure read in the CAD is `sourced` (file name and sha256 in its ref); everything else is `assumed` with
+# the reason, and "NOT FOUND" when the CAD cannot hold it (mass, payload, speed, torque). Nothing is invented.
+# The drive is holonomic (4 mecanum wheels in the CAD), so the base declares NO wheel_radius / wheel_separation: robot_body
+# then drives a planar base (base_x, base_y, base_yaw) that can move sideways (docs/sim_model.md).
+# WORLD COPY of omni_robot/robot.yaml and variants/omni300.yaml at commit 8cca4ba (the scene is the repo's own, by path).
+# Changed against the robot repo, nothing else: `capabilities.base.holonomic` (below) and `map_resolution` 0.06 (0.05 m
+# would pass the planner's 1e6 cells for the 61 x 45 m building, as the gocart declaration already says). omni_robot itself
+# is not edited; when it declares the flag, drop `holonomic` here (worlds/README.md).
+robot: omni
+default_variant: omni300
+capabilities:
+  base:  # sim limits: NOT in the CAD, NOT vendor figures (no vendor data was read); placeholders of the template
+    holonomic: {value: true, source: assumed, ref: "declared in omni_robot, 4 mecanum wheels in the CAD"}
+    max_linear_speed: {value: 0.4, source: assumed, ref: "NOT FOUND (the STEP holds no speeds); sim placeholder of the template, not an Omni300 figure"}
+    max_angular_speed: {value: 1.0, source: assumed, ref: "NOT FOUND (the STEP holds no speeds); sim placeholder of the template, not an Omni300 figure"}
+    max_relative_distance: {value: 1.0, source: assumed, ref: cautious limit of one move}
+    max_relative_rotation: {value: 3.1416, source: assumed, ref: half a turn per move}
+    position_tolerance: {value: 0.04, source: assumed, ref: "NOT FOUND (no accuracy figure); goal tolerance of the sim's own controller"}
+    yaw_tolerance: {value: 0.06, source: assumed, ref: "NOT FOUND (no accuracy figure); goal tolerance of the sim's own controller"}
+    # footprint_radius is per build: variants/<v>.yaml (derived from the 3D CAD)
+    timeout:
+      factor: {value: 2.0, source: assumed, ref: twice the expected duration}
+      margin_s: {value: 3.0, source: assumed, ref: start and stop margin}
+      settle_s: {value: 1.0, source: assumed, ref: time to come to rest}
+  camera:
+    cameras:
+      front_cam:  # on the robot, at the front camera window of the CAD
+        width: {value: 320, source: assumed, ref: "sim image size, not a robot figure"}
+        height: {value: 240, source: assumed, ref: "sim image size, not a robot figure"}
+      overview:  # follows the robot from outside
+        width: {value: 320, source: assumed, ref: "sim image size, not a robot figure"}
+        height: {value: 240, source: assumed, ref: "sim image size, not a robot figure"}
+    max_age_s: {value: 1.0, source: assumed, ref: an older frame is stale}
+safety:
+  max_state_age_s: {value: 0.5, source: assumed, ref: an older state is lost (sim value)}
+  stop_timeout_s: {value: 2.0, source: assumed, ref: time to stand still after stop (sim value)}
+frames: {map: map, base: base_link}
+# Only the environment differs between backends. No real backend: no real robot is wired.
+backends:
+  fake: {driver: fake, transport: inproc}
+  mujoco: {driver: "omni_robot.driver:build", transport: inproc, physics: {map_resolution: 0.06}}

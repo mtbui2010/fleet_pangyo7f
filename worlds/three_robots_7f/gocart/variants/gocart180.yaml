@@ -1,0 +1,13 @@
+# GoCart 180: only what differs from ../robot.yaml (the size and the model; mass and payload are in
+# gocart_robot/configs/variants/gocart180.json, group BODY).
+extends: ../robot.yaml
+status: supported
+capabilities:
+  base:
+    footprint_radius: {value: 0.45, source: assumed,
+                       ref: "derived: circle round the 0.73 x 0.525 m body (SECONDARY, https://yujinrobot.com/en/products/standard-amr/gocart180): hypot(0.365, 0.2625) = 0.4496"}
+    wheel_separation: {value: 0.385, source: assumed,
+                       ref: "NOT FOUND (vendor track width); geometry of sim/scenes/gocart180.xml: a wheel centre 0.07 m inside each side of the 0.525 m width"}
+backends:
+  mujoco: {scene: scenes/gocart180.xml}
+  issac: {scene: scenes/gocart180.xml}  # the same scene: Isaac builds its stage from it
