@@ -1,10 +1,12 @@
 import os
 import sys
+from pathlib import Path
 
 import pytest
 
-# robot_fleet checkout (same default as the Makefile); set before the tests import it
-sys.path.insert(0, os.environ.get("ROBOT_FLEET_DIR", "/media/cwroh-b/ws/workdir/robot_fleet"))
+# robot_fleet checkout: ROBOT_FLEET_DIR, else the sibling folder of this repo
+FLEET_DIR = os.environ.get("ROBOT_FLEET_DIR") or str(Path(__file__).resolve().parents[2] / "robot_fleet")
+sys.path.insert(0, FLEET_DIR)
 
 
 @pytest.fixture(autouse=True)
