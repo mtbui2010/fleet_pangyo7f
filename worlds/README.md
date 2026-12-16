@@ -9,7 +9,7 @@ Run the tests: `ROBOT_BODY_DIR=<robot_body> MUJOCO_GL=egl <python with mujoco> -
 
 ## The five-robot Pangyo 7F world (`worlds/five_robots_7f/world.yaml`)
 
-The world of this fleet (`make run SIM=world`): `gocart180`, `gocart250`, `gocart1000`, `gocart1500` and
+The world of this fleet (`make run SIM=mujoco`): `gocart180`, `gocart250`, `gocart1000`, `gocart1500` and
 `omni300` (no MiR) on the 7F floor, with the top-down camera `topdown` (x -4..52, y 0..24 m, all five start poses and the goals inside).
 For the pictures only (no physics change): each robot entry has `camera_views: {overview: {pos, lookat, fovy, width, height}}`
 (robot frame, MuJoCo engine only) that puts the robot's own overview camera almost above it, over the walls, at 640 x 480; the
@@ -49,7 +49,7 @@ It sits beside `worlds/three_robots_7f` and uses that world's wall fragment (`..
   omni copy against the repo, the model compiles, the planner's map builds, the box member, the camera covers the start
   poses; and every world in `worlds/` reads, passes `check_plans` and names only files beside this repo). The tests read the sibling repos for their driver
   classes and skip when one is absent.
-- **`make run SIM=world`.** The Makefile sets `FLEET_WORLD` to this file and calls `make -C robot_body run-world`
+- **`make run SIM=mujoco`.** The Makefile sets `FLEET_WORLD` to this file and calls `make -C robot_body run-world`
   (robot_fleet's default `site/world.yaml` is a layout file, not this format). The repos `gocart_robot`, `omni_robot`,
   `pangyo_7f_world`, `robot_body` and this one must be beside each other (in the box: under `/workdir`).
   The world itself runs in the venv of the member (`gocart_venv`); `/envs/omni_venv` is only the python of the fleet's omni

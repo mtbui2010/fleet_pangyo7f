@@ -1,5 +1,5 @@
 # Five robots (gocart180, gocart250, gocart1000, gocart1500, omni300; no MiR) in ONE MuJoCo world on the Pangyo 7F floor,
-# with a top-down world camera. The world of the fleet fleet_pangyo7f (`make run SIM=world`); worlds/README.md. File format:
+# with a top-down world camera. The world of the fleet fleet_pangyo7f (`make run SIM=mujoco`); worlds/README.md. File format:
 # robot_body docs/multi_world.md. Paths are relative to this file, so it runs on the host and in the box sim_humble (/workdir).
 # The four GoCarts use the declarations and scenes of gocart_robot as they are. omni/ is a world-side copy of omni_robot's
 # robot.yaml with `holonomic` and `map_resolution` 0.06 (its scene is the repo's own); no robot repo is edited. The five repo

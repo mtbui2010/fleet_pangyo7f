@@ -1,5 +1,8 @@
 # Changelog
 
+## `make run SIM=mujoco`
+- The shared MuJoCo world is `SIM=mujoco` (`SIM=world` still works); an Isaac run's card prints `SIM=isaac`. Needs robot_fleet with `SIM=mujoco`.
+
 ## `make run SIM=isaac`
 - Starts the Isaac world, then the brains and the manager; `make stop SIM=isaac` stops them. `world_isaac.yaml` now uses the ports of `world.yaml`.
 
