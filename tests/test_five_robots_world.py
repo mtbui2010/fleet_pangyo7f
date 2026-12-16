@@ -268,5 +268,5 @@ def test_the_isaac_world_reads_with_the_isaac_scenes(siblings):
     plans, options = read_config(ISAAC)
     check_plans(plans, lidar_rays=bool(options.get("lidar_rays", False)))
     for plan in plans:
-        scene = "omni300.xml" if plan.name == "omni300" else f"isaac/{plan.name}.xml"
+        scene = "omni300_display.xml" if plan.name == "omni300" else f"isaac/{plan.name}.xml"
         assert plan.scene.resolve().as_posix().endswith(f"sim/scenes/{scene}"), plan.name

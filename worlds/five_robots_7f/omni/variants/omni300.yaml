@@ -11,4 +11,4 @@ backends:
   # the robot repo's own scene (not a copy): it has the same timestep, <option> and <visual> as the gocart scenes.
   # _display = the box scene plus the CAD mesh, display only (needs an omni_robot that has the file)
   mujoco: {scene: ../../../../omni_robot/sim/scenes/omni300_display.xml}  # relative to omni/, so to the folder of the repos
-  issac: {scene: ../../../../omni_robot/sim/scenes/omni300.xml}  # as omni_robot: the plain scene (world_isaac.yaml)
+  issac: {scene: ../../../../omni_robot/sim/scenes/omni300_display.xml}  # as omni_robot: the mesh scene (world_isaac.yaml)
