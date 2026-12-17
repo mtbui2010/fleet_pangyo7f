@@ -1,5 +1,8 @@
 # Changelog
 
+## One world at a time
+- `make run SIM=isaac` stops the MuJoCo world first and `make run SIM=mujoco` the Isaac one; `make stop` stops the world of its mode too.
+
 ## `make run SIM=mujoco`
 - The shared MuJoCo world is `SIM=mujoco` (`SIM=world` still works); an Isaac run's card prints `SIM=isaac`. Needs robot_fleet with `SIM=mujoco`.
 

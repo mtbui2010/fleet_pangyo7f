@@ -17,6 +17,9 @@ include $(ROBOT_FLEET_DIR)/mk/fleet.mk
 FLEET_WORLD := $(CURDIR)/worlds/five_robots_7f/world.yaml
 SIM_WORLD = MUJOCO_GL=egl $(MAKE) -C $(ROBOT_BODY_DIR) run-world SIM= WORLD=$(FLEET_WORLD) && for i in $$(seq 90); do $(BRAINS) world-up --fleet-dir . && break; sleep 1; done
 
+# one world at a time: both use the same ports. The host world is MuJoCo, the box world is Isaac.
+MUJOCO_WORLD_STOP = $(MAKE) -C $(ROBOT_BODY_DIR) IN=host SIM= WORLD=$(FLEET_WORLD) stop-world
+
 ifdef ISAAC
 # Isaac needs a free GPU and the box sim_jazzy; pass OMNI_KIT_ACCEPT_EULA=YES. run-world stops the world it started before.
 ISAAC_WORLD = $(MAKE) -C $(ROBOT_BODY_DIR) IN=box SIM= WORLD=$(CURDIR)/worlds/five_robots_7f/world_isaac.yaml
@@ -29,8 +32,21 @@ endif
 stop: isaac-world-stop
 .PHONY: isaac-world isaac-world-stop
 isaac-world:
+	$(MUJOCO_WORLD_STOP)
 	$(ISAAC_WORLD) run-world
 	for i in $$(seq 300); do $(BRAINS) world-up --fleet-dir . && break; sleep 1; done
 isaac-world-stop:
 	$(ISAAC_WORLD) stop-world
+else ifneq ($(filter world mujoco,$(SIM)),)
+ISAAC_WORLD_STOP = $(MAKE) -C $(ROBOT_BODY_DIR) IN=box SIM= WORLD=$(CURDIR)/worlds/five_robots_7f/world_isaac.yaml stop-world
+ifndef RUN_VERDICT_WRAP
+run: isaac-world-clear
+endif
+stop: mujoco-world-stop
+.PHONY: isaac-world-clear mujoco-world-stop
+# "-": a machine without the box has no Isaac world to stop
+isaac-world-clear:
+	-$(ISAAC_WORLD_STOP)
+mujoco-world-stop:
+	$(MUJOCO_WORLD_STOP)
 endif
