@@ -2,6 +2,24 @@
 
 A fleet of five simulated robots on the Pangyo 7F map, for `robot_fleet`, made by `make fleet`. Robots: see `make list`.
 
+## How to run
+
+1. Start the fleet (the manager listens on `:8100`):
+   - `make run SIM=mujoco`: one MuJoCo world on the host; the five agents (brains) run in the box `sim_humble`.
+   - `make run SIM=isaac OMNI_KIT_ACCEPT_EULA=YES`: the Isaac world in the box `sim_jazzy`. It needs a free GPU; do not train while it runs.
+   - `make run SIM=procs`: a simulator process per robot (each robot repo's own `make run SIM=mujoco`).
+   - `make run CONFIRM_REAL=1`: the REAL fleet (only the manager starts); refused when a real robot meets `approval: auto`.
+2. Check: `make status` (asks the manager on `:8100`).
+3. Open the dashboard: in the `robotapp` repo run `make run FLEET=1` (defaults `FLEET_PORT=8100`, `FLEET_NAME=fleet`), then open http://localhost:3007 and pick the fleet.
+   `FLEET=1` exists after robotapp has the branch `fleet-switch`; until then use `NEXT_PUBLIC_FLEET_URL=http://127.0.0.1:8100 make run`.
+4. Stop: `make stop SIM=<same mode as run>`.
+
+Notes (from `Makefile`, `site/`, `worlds/`):
+- `make run SIM=mujoco` first runs `isaac-world-clear`, which stops the Isaac world in the box `sim_jazzy`. `make run SIM=isaac` stops the MuJoCo world on the host first. Only ONE world runs at a time (same ports).
+- Ports: world services `8232..8272` (`worlds/five_robots_7f/world.yaml`: 8232, 8242, 8252, 8262, 8272); agents `8332..8372` (= service port + 100, `site/robots.mk`: 8332, 8342, 8352, 8362, 8372); manager `8100`.
+- With `SIM=mujoco` the world runs on the host and the five agents run in the box (`box:` in `site/site.yaml`).
+- `make stop SIM=mujoco` also stops the MuJoCo world on the host (`mujoco-world-stop`); `make stop SIM=isaac` stops the Isaac world.
+
 - `fleet.yaml`: what the manager loads (robots, logical places, policy). `site/`: the site layer (`site.yaml`) and one file per robot.
 - `make run SIM=procs` (a simulator process per robot) or `SIM=mujoco` (one shared world), then the manager.
 - `make run CONFIRM_REAL=1`: the REAL fleet. It needs `CONFIRM_REAL=1` and is refused when a real robot meets `approval: auto`.
