@@ -50,3 +50,6 @@ isaac-world-clear:
 mujoco-world-stop:
 	$(MUJOCO_WORLD_STOP)
 endif
+
+# must stay the last include: robot_fleet help prints the first comment block of the last file read
+include $(CURDIR)/help.mk
