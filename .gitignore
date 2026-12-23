@@ -4,3 +4,6 @@ env.local.mk
 __pycache__/
 *.pyc
 *.egg-info/
+
+# runtime state written by the preset service
+presets.json.state

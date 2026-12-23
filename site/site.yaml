@@ -7,7 +7,7 @@ exclusive:
 - door_front_02
 - door_front_01
 - door_front_06
-repos_dir: /media/cwroh-b/ws/workdir
+repos_dir: ..
 box:
   container: sim_humble
   workdir: /workdir

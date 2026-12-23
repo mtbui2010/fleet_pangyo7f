@@ -1,7 +1,10 @@
 # Fleet pangyo7f: variables only. The rules (run, status, logs, stop, terminate, list, add, edit, delete) are in robot_fleet.
 # make run SIM=procs|mujoco|isaac  (simulators + manager)   make run CONFIRM_REAL=1  (the REAL fleet)   make help
 FLEET_NAME := pangyo7f
-ROBOT_FLEET_DIR ?= /media/cwroh-b/ws/workdir/robot_fleet
+# the robot_fleet repo next to this one (set ROBOT_FLEET_DIR to use another place)
+ifndef ROBOT_FLEET_DIR
+ROBOT_FLEET_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))../robot_fleet)
+endif
 # SIM=isaac is the SIM=mujoco fleet on the Isaac world; set before the include, which reads SIM.
 # "issac" works too: the robot declarations name the backend so
 ifneq ($(filter isaac issac,$(SIM)),)
